@@ -15,8 +15,8 @@ public class DeadlineTracker {
         // The window
         JFrame window = new JFrame("Deadline Tracker");
         window.setSize(400, 330);
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // quit the program when the window closes//
-        window.setLayout(new FlowLayout());              // place items left to right, wrapping//
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // quit the program when the window closes
+        window.setLayout(new FlowLayout());              // place items left to right, wrapping
  
         // The parts inside the window
         JLabel taskLabel = new JLabel("Task:");
@@ -27,10 +27,10 @@ public class DeadlineTracker {
         JLabel deleteLabel = new JLabel("Number to delete:");
         JTextField deleteInput = new JTextField(4);
         JButton deleteButton = new JButton("Delete");
-        JTextArea output = new JTextArea(10, 30);              // 10 rows, 30 columns//
-        output.setEditable(false);                     // the user can read it but not type in it//
+        JTextArea output = new JTextArea(10, 30);              // 10 rows, 30 columns
+        output.setEditable(false);                     // the user can read it but not type in it
  
-        ArrayList<String> deadlines = new ArrayList<>();       // every deadline goes in this list//
+        ArrayList<String> deadlines = new ArrayList<>();       // every deadline goes in this list
  
         // Load the deadlines saved last time, if the file exists
         try {
@@ -47,10 +47,10 @@ public class DeadlineTracker {
             String task = taskInput.getText();
             String date = dateInput.getText();
             try {
-                LocalDate.parse(date);            // checks that the date is real//
-                deadlines.add(date + "   " + task);      // date first, so sorting puts the soonest first//
+                LocalDate.parse(date);            // checks that the date is real
+                deadlines.add(date + "   " + task);      // date first, so sorting puts the soonest first
                 update(deadlines, output);
-                taskInput.setText("");              // clear the boxes for the next entry//
+                taskInput.setText("");              // clear the boxes for the next entry
                 dateInput.setText("");
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(window, "Please type the date like 2026-12-05.");
@@ -75,7 +75,7 @@ public class DeadlineTracker {
         window.add(dateLabel);
         window.add(dateInput);
         window.add(addButton);
-        window.add(new JScrollPane(output));                   // scroll bars if the text gets long //
+        window.add(new JScrollPane(output));                   // scroll bars if the text gets long
         window.add(deleteLabel);
         window.add(deleteInput);
         window.add(deleteButton);
