@@ -1,13 +1,15 @@
-
 import javax.swing.*;
 import java.awt.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
  
-public class DeadlineTracker{
+public class DeadlineTracker {
  
-   
+    // The file where deadlines are saved (it appears in the folder you run the program from)
+    static Path saveFile = Path.of("deadlines.txt");
  
     public static void main(String[] args) {
         // The window
@@ -29,8 +31,17 @@ public class DeadlineTracker{
         output.setEditable(false);                     // the user can read it but not type in it//
  
         ArrayList<String> deadlines = new ArrayList<>();       // every deadline goes in this list//
-
-    
+ 
+        // Load the deadlines saved last time, if the file exists
+        try {
+            if (Files.exists(saveFile)) {
+                deadlines.addAll(Files.readAllLines(saveFile));
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(window, "Could not load saved deadlines.");
+        }
+        update(deadlines, output);
+ 
         // What happens when "Add" is clicked
         addButton.addActionListener(event -> {
             String task = taskInput.getText();
@@ -46,7 +57,7 @@ public class DeadlineTracker{
             }
         });
  
-        // What happens when "Delete" is clicked
+        // 3b. What happens when "Delete" is clicked
         deleteButton.addActionListener(event -> {
             try {
                 int number = Integer.parseInt(deleteInput.getText());
@@ -71,7 +82,7 @@ public class DeadlineTracker{
         window.setVisible(true);
     }
  
-    // Sort the list and show it with numbers
+    // Sort the list, show it with numbers, and save it to the file
     static void update(ArrayList<String> deadlines, JTextArea output) {
         Collections.sort(deadlines);
  
@@ -80,6 +91,10 @@ public class DeadlineTracker{
             output.append((i + 1) + ". " + deadlines.get(i) + "\n");
         }
  
-        
+        try {
+            Files.write(saveFile, deadlines);
+        } catch (Exception e) {
+            output.append("\n(Could not save to deadlines.txt)");
+        }
     }
 }
