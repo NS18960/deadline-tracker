@@ -52,5 +52,6 @@ public class DeadlineTracker {
         window.add(dateInput);
         window.add(button);
         window.setVisible(true);
+        window.add(new JScrollPane(output));                   // scroll bars if the text gets long
     }
 }
