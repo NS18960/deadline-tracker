@@ -70,6 +70,8 @@ Typing `1` in the delete box and clicking **Delete** leaves:
 
 Typing a date like `Dec 5` shows the message *"Please type the date like 2026-12-05."* Typing a number that isn't on the list shows *"Please type a number from the list."*
 
+![Deadline Tracker running](screenshot.png)
+
 ## Roadmap
 
 **MVP**
